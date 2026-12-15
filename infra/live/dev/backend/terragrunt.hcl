@@ -30,6 +30,8 @@ dependency "azure_openai" {
     PRIMARY_KEY               = "mock-openai-key"
     DEPLOYMENT_NAME           = "mock-deployment"
     EMBEDDING_DEPLOYMENT_NAME = "mock-embedding-deployment"
+    ACCOUNT_NAME              = "mock-openai-account"
+    ACCOUNT_ID                = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/mock-rg/providers/Microsoft.CognitiveServices/accounts/mock-openai-account"
   }
   mock_outputs_allowed_terraform_commands = ["init", "validate", "plan"]
 }
@@ -77,6 +79,8 @@ inputs = {
   RUNTIME   = "PYTHON"
   ALWAYS_ON = true
 
+  COGNITIVE_SERVICES_ACCOUNT_ID = dependency.azure_openai.outputs.ACCOUNT_ID
+
   APP_SETTINGS = {
     # false: el venv ya viene armado (antenv) dentro del zip que sube
     # backend.yml, compilado en el runner de GitHub Actions - no hace
@@ -88,6 +92,13 @@ inputs = {
     AZURE_OAI_KEY                  = dependency.azure_openai.outputs.PRIMARY_KEY
     AZURE_OAI_DEPLOYMENT           = dependency.azure_openai.outputs.DEPLOYMENT_NAME
     AZURE_OAI_EMBEDDING_DEPLOYMENT = dependency.azure_openai.outputs.EMBEDDING_DEPLOYMENT_NAME
+    AZURE_OAI_ACCOUNT_NAME         = dependency.azure_openai.outputs.ACCOUNT_NAME
+
+    # Las necesita GET /api/v1/estados/modelos (rama develop del backend)
+    # para consultar los deployments de Azure OpenAI en vivo via el SDK de
+    # administracion (CognitiveServicesManagementClient + DefaultAzureCredential).
+    AZURE_SUBSCRIPTION_ID = get_env("ARM_SUBSCRIPTION_ID")
+    AZURE_RESOURCE_GROUP  = dependency.resource_group.outputs.RESOURCE_GROUP_NAME
 
     AZURE_SEARCH_ENDPOINT = dependency.azure_search.outputs.ENDPOINT
     AZURE_SEARCH_KEY      = dependency.azure_search.outputs.PRIMARY_KEY

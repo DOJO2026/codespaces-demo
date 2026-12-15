@@ -14,3 +14,11 @@ output "DEPLOYMENT_NAME" {
 output "EMBEDDING_DEPLOYMENT_NAME" {
   value = azurerm_cognitive_deployment.embedding.name
 }
+
+output "ACCOUNT_NAME" {
+  value = azurerm_cognitive_account.this.name
+}
+
+output "ACCOUNT_ID" {
+  value = azurerm_cognitive_account.this.id
+}
