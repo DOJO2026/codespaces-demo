@@ -79,9 +79,7 @@ inputs = {
   RUNTIME   = "PYTHON"
   ALWAYS_ON = true
 
-  # TEMPORAL (fase A): se descomenta en el proximo script una vez que
-  # azure_openai ya tenga este output en su estado real.
-  # COGNITIVE_SERVICES_ACCOUNT_ID = dependency.azure_openai.outputs.ACCOUNT_ID
+  COGNITIVE_SERVICES_ACCOUNT_ID = dependency.azure_openai.outputs.ACCOUNT_ID
 
   APP_SETTINGS = {
     # false: el venv ya viene armado (antenv) dentro del zip que sube
@@ -94,8 +92,7 @@ inputs = {
     AZURE_OAI_KEY                  = dependency.azure_openai.outputs.PRIMARY_KEY
     AZURE_OAI_DEPLOYMENT           = dependency.azure_openai.outputs.DEPLOYMENT_NAME
     AZURE_OAI_EMBEDDING_DEPLOYMENT = dependency.azure_openai.outputs.EMBEDDING_DEPLOYMENT_NAME
-    # TEMPORAL (fase A): idem, se descomenta en el proximo script.
-    # AZURE_OAI_ACCOUNT_NAME         = dependency.azure_openai.outputs.ACCOUNT_NAME
+    AZURE_OAI_ACCOUNT_NAME         = dependency.azure_openai.outputs.ACCOUNT_NAME
 
     # Las necesita GET /api/v1/estados/modelos (rama develop del backend)
     # para consultar los deployments de Azure OpenAI en vivo via el SDK de
