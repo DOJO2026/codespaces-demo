@@ -28,6 +28,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: DOJO2026/Backend_Python_API
+          ref: develop
           path: backend-src
 
       - name: Azure Login
