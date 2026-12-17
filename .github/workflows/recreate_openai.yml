@@ -97,15 +97,6 @@ jobs:
       working-directory: infra/live/dev/resource_group
       run: terragrunt backend bootstrap
 
-    - name: Terragrunt Init (resource_group - para resolver la dependency)
-      # Sin este paso, el bloque `dependency "resource_group"` de
-      # azure_openai/terragrunt.hcl no encuentra outputs reales porque esta
-      # carpeta nunca se inicializo en este runner (al no correr con --all
-      # como infra.yml/destroy.yml) - y Terragrunt falla con
-      # "There is no variable named dependency".
-      working-directory: infra/live/dev/resource_group
-      run: terragrunt init
-
     - name: Grant Storage Blob Data Role
       run: |
         set +e
@@ -123,30 +114,30 @@ jobs:
     - name: Wait for RBAC propagation
       run: sleep 60
 
-    - name: Terragrunt Init (azure_openai only)
-      working-directory: infra/live/dev/azure_openai
+    - name: Terragrunt Init (scoped to azure_openai)
+      # "run --all" + --queue-include-dir arma el grafo de dependencias
+      # COMPLETO (incluye resource_group, para leer sus outputs reales)
+      # pero solo ejecuta el comando contra la unidad incluida - no toca
+      # backend/frontend/sql/search/storage.
       run: |
         for i in 1 2 3 4 5; do
-          terragrunt init && exit 0
+          terragrunt run --all init --queue-include-dir live/dev/azure_openai --non-interactive && exit 0
           echo "Init failed (attempt $i/5) - reintentando en 30s..."
           sleep 30
         done
         echo "::error::Terragrunt Init sigue fallando despues de 5 intentos."
         exit 1
 
-    - name: Terragrunt Destroy (azure_openai only)
-      working-directory: infra/live/dev/azure_openai
-      run: terragrunt destroy --non-interactive -- -auto-approve
+    - name: Terragrunt Destroy (scoped to azure_openai)
+      run: terragrunt run --all destroy --queue-include-dir live/dev/azure_openai --non-interactive -- -auto-approve
 
-    - name: Terragrunt Apply (azure_openai only - recrea desde cero como Foundry)
-      working-directory: infra/live/dev/azure_openai
-      run: terragrunt apply --non-interactive -- -auto-approve
+    - name: Terragrunt Apply (scoped to azure_openai - recrea desde cero como Foundry)
+      run: terragrunt run --all apply --queue-include-dir live/dev/azure_openai --non-interactive -- -auto-approve
 
     - name: Show new outputs
-      working-directory: infra/live/dev/azure_openai
       run: |
         echo "=== Nuevo recurso de Azure AI Foundry (recreado desde cero) ==="
-        terragrunt output
+        terragrunt run --all output --queue-include-dir live/dev/azure_openai --non-interactive
 
     - name: Reminder
       run: |
