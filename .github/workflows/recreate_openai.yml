@@ -114,30 +114,30 @@ jobs:
     - name: Wait for RBAC propagation
       run: sleep 60
 
-    - name: Terragrunt Init (scoped to azure_openai)
-      # "run --all" + --queue-include-dir arma el grafo de dependencias
-      # COMPLETO (incluye resource_group, para leer sus outputs reales)
-      # pero solo ejecuta el comando contra la unidad incluida - no toca
-      # backend/frontend/sql/search/storage.
+    - name: Terragrunt Init (azure_openai only)
+      working-directory: infra/live/dev/azure_openai
       run: |
         for i in 1 2 3 4 5; do
-          terragrunt run --all init --queue-include-dir live/dev/azure_openai --non-interactive && exit 0
+          terragrunt init && exit 0
           echo "Init failed (attempt $i/5) - reintentando en 30s..."
           sleep 30
         done
         echo "::error::Terragrunt Init sigue fallando despues de 5 intentos."
         exit 1
 
-    - name: Terragrunt Destroy (scoped to azure_openai)
-      run: terragrunt run --all destroy --queue-include-dir live/dev/azure_openai --non-interactive -- -auto-approve
+    - name: Terragrunt Destroy (azure_openai only)
+      working-directory: infra/live/dev/azure_openai
+      run: terragrunt destroy --non-interactive -- -auto-approve
 
-    - name: Terragrunt Apply (scoped to azure_openai - recrea desde cero como Foundry)
-      run: terragrunt run --all apply --queue-include-dir live/dev/azure_openai --non-interactive -- -auto-approve
+    - name: Terragrunt Apply (azure_openai only - recrea desde cero como Foundry)
+      working-directory: infra/live/dev/azure_openai
+      run: terragrunt apply --non-interactive -- -auto-approve
 
     - name: Show new outputs
+      working-directory: infra/live/dev/azure_openai
       run: |
         echo "=== Nuevo recurso de Azure AI Foundry (recreado desde cero) ==="
-        terragrunt run --all output --queue-include-dir live/dev/azure_openai --non-interactive
+        terragrunt output
 
     - name: Reminder
       run: |
