@@ -46,6 +46,13 @@ inputs = {
 
   APP_SETTINGS = {
     WEBSITE_NODE_DEFAULT_VERSION = "~20"
+
+    # Sube el limite de espera para que el contenedor responda al "startup
+    # probe" (por defecto 230s) - en frio, pm2 sirviendo el build de
+    # Angular a veces tarda un poco mas, lo cual hacia que az webapp deploy
+    # reportara "failed to start" aunque el sitio terminara arrancando bien
+    # segundos despues.
+    WEBSITES_CONTAINER_START_TIME_LIMIT = "500"
   }
 
   TAGS = {
