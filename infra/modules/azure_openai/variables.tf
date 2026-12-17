@@ -58,6 +58,17 @@ variable "EMBEDDING_MODEL_CAPACITY" {
   default = 1
 }
 
+variable "PROJECT_NAME" {
+  type        = string
+  default     = "dojo2026-project"
+  description = "Nombre del Proyecto de Azure AI Foundry (azurerm_cognitive_account_project)"
+}
+
+variable "PROJECT_DISPLAY_NAME" {
+  type    = string
+  default = "DOJO 2026 Foundry Project"
+}
+
 variable "TAGS" {
   type    = map(string)
   default = {}

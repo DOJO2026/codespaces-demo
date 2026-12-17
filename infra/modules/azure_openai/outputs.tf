@@ -22,3 +22,11 @@ output "ACCOUNT_NAME" {
 output "ACCOUNT_ID" {
   value = azurerm_cognitive_account.this.id
 }
+
+output "PROJECT_ID" {
+  value = azurerm_cognitive_account_project.this.id
+}
+
+output "PROJECT_NAME" {
+  value = azurerm_cognitive_account_project.this.name
+}

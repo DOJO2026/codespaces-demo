@@ -3,12 +3,25 @@ resource "azurerm_cognitive_account" "this" {
   location            = var.LOCATION
   resource_group_name = var.RESOURCE_GROUP_NAME
 
-  kind     = "OpenAI"
+  kind     = "AIServices"
   sku_name = var.SKU_NAME
 
   public_network_access_enabled = true
+  project_management_enabled    = true
 
   tags = var.TAGS
+}
+
+resource "azurerm_cognitive_account_project" "this" {
+  name                 = var.PROJECT_NAME
+  cognitive_account_id = azurerm_cognitive_account.this.id
+  location             = azurerm_cognitive_account.this.location
+  display_name         = var.PROJECT_DISPLAY_NAME
+  description          = "Proyecto de Azure AI Foundry para ${var.NAME}"
+
+  identity {
+    type = "SystemAssigned"
+  }
 }
 
 resource "azurerm_cognitive_deployment" "this" {

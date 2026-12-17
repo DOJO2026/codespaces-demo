@@ -24,9 +24,12 @@ inputs = {
   SKU_NAME = "S0"
 
   DEPLOYMENT_NAME = "chat-deployment"
-  MODEL_NAME      = "gpt-5-mini"
-  MODEL_VERSION   = "2025-08-07"
+  MODEL_NAME      = "gpt-4.1-mini"
+  MODEL_VERSION   = "2025-04-14"
   MODEL_CAPACITY  = 1
+
+  PROJECT_NAME         = "dojo2026-project"
+  PROJECT_DISPLAY_NAME = "DOJO 2026 Foundry Project"
 
   EMBEDDING_DEPLOYMENT_NAME = "embedding-deployment"
   EMBEDDING_MODEL_NAME      = "text-embedding-ada-002"
