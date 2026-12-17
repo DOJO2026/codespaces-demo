@@ -9,6 +9,10 @@ resource "azurerm_cognitive_account" "this" {
   public_network_access_enabled = true
   project_management_enabled    = true
 
+  identity {
+    type = "SystemAssigned"
+  }
+
   tags = var.TAGS
 }
 
