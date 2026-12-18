@@ -46,4 +46,17 @@ resource "azurerm_linux_web_app" "this" {
 
   tags = var.TAGS
 
+  # backend.yml / frontend.yml set the real startup command at deploy time
+  # via `az webapp config set --startup-file` (uvicorn for the backend,
+  # pm2 for the frontend) - Terraform never declares app_command_line on
+  # purpose (see the comment above). Without this, every `terraform apply`
+  # (even one that only touches an unrelated unit like azure_openai) sees
+  # that live value as drift from this module's implicit `null` and resets
+  # it, which is exactly what wiped both Web Apps' startup commands during
+  # the azure_openai capacity-bump run on 2026-12-18. This tells Terraform
+  # to leave whatever az cli set there alone.
+  lifecycle {
+    ignore_changes = [site_config[0].app_command_line]
+  }
+
 }
