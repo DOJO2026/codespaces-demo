@@ -33,7 +33,7 @@ dependency "azure_openai" {
     ACCOUNT_NAME              = "mock-openai-account"
     ACCOUNT_ID                = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/mock-rg/providers/Microsoft.CognitiveServices/accounts/mock-openai-account"
   }
-  mock_outputs_allowed_terraform_commands = ["init", "validate", "plan"]
+  mock_outputs_allowed_terraform_commands = ["init", "validate", "plan", "apply", "destroy"]
 }
 
 dependency "azure_search" {
