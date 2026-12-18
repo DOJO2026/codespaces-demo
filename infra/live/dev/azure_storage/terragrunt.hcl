@@ -9,7 +9,7 @@ dependency "resource_group" {
     RESOURCE_GROUP_NAME = "mock-resource-group"
     LOCATION            = "eastus2"
   }
-  mock_outputs_allowed_terraform_commands = ["init", "validate", "plan"]
+  mock_outputs_allowed_terraform_commands = ["init", "validate", "plan", "apply", "destroy"]
 }
 
 terraform {

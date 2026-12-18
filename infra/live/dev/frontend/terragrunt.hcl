@@ -9,7 +9,7 @@ dependency "resource_group" {
     RESOURCE_GROUP_NAME = "mock-resource-group"
     LOCATION             = "eastus2"
   }
-  mock_outputs_allowed_terraform_commands = ["init", "validate", "plan"]
+  mock_outputs_allowed_terraform_commands = ["init", "validate", "plan", "apply", "destroy"]
 }
 
 dependency "app_service_plan" {
@@ -23,7 +23,7 @@ dependency "app_service_plan" {
     ID   = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/mock-resource-group/providers/Microsoft.Web/serverFarms/mock-app-service-plan"
     NAME = "mock-app-service-plan"
   }
-  mock_outputs_allowed_terraform_commands = ["init", "validate", "plan"]
+  mock_outputs_allowed_terraform_commands = ["init", "validate", "plan", "apply", "destroy"]
 }
 
 terraform {

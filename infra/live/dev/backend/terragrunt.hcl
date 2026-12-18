@@ -9,7 +9,7 @@ dependency "resource_group" {
     RESOURCE_GROUP_NAME = "mock-resource-group"
     LOCATION            = "eastus2"
   }
-  mock_outputs_allowed_terraform_commands = ["init", "validate", "plan"]
+  mock_outputs_allowed_terraform_commands = ["init", "validate", "plan", "apply", "destroy"]
 }
 
 dependency "app_service_plan" {
@@ -19,7 +19,7 @@ dependency "app_service_plan" {
     ID   = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/mock-rg/providers/Microsoft.Web/serverFarms/mock-plan"
     NAME = "mock-plan"
   }
-  mock_outputs_allowed_terraform_commands = ["init", "validate", "plan"]
+  mock_outputs_allowed_terraform_commands = ["init", "validate", "plan", "apply", "destroy"]
 }
 
 dependency "azure_openai" {
@@ -43,7 +43,7 @@ dependency "azure_search" {
     ENDPOINT    = "https://mock-search.search.windows.net"
     PRIMARY_KEY = "mock-search-key"
   }
-  mock_outputs_allowed_terraform_commands = ["init", "validate", "plan"]
+  mock_outputs_allowed_terraform_commands = ["init", "validate", "plan", "apply", "destroy"]
 }
 
 dependency "sql" {
@@ -53,7 +53,7 @@ dependency "sql" {
     FQDN          = "mock-sql.database.windows.net"
     DATABASE_NAME = "mock-db"
   }
-  mock_outputs_allowed_terraform_commands = ["init", "validate", "plan"]
+  mock_outputs_allowed_terraform_commands = ["init", "validate", "plan", "apply", "destroy"]
 }
 
 dependency "azure_storage" {
@@ -63,7 +63,7 @@ dependency "azure_storage" {
     CONNECTION_STRING = "mock-connection-string"
     CONTAINER_NAME    = "mock-container"
   }
-  mock_outputs_allowed_terraform_commands = ["init", "validate", "plan"]
+  mock_outputs_allowed_terraform_commands = ["init", "validate", "plan", "apply", "destroy"]
 }
 
 terraform {
