@@ -2,24 +2,14 @@ include "root" {
   path = find_in_parent_folders("root.hcl")
 }
 
-dependency "resource_group" {
-  config_path = "../resource_group"
-
-  mock_outputs = {
-    RESOURCE_GROUP_NAME = "rg-codespaces-demo-dev"
-    LOCATION            = "eastus2"
-  }
-  mock_outputs_allowed_terraform_commands = ["init", "validate", "plan", "destroy", "apply"]
-}
-
 terraform {
   source = "../../../modules/azure_openai"
 }
 
 inputs = {
   NAME                = get_env("TF_VAR_OPENAI_ACCOUNT_NAME")
-  RESOURCE_GROUP_NAME = dependency.resource_group.outputs.RESOURCE_GROUP_NAME
-  LOCATION            = dependency.resource_group.outputs.LOCATION
+  RESOURCE_GROUP_NAME = get_env("TF_VAR_RESOURCE_GROUP_NAME")
+  LOCATION            = get_env("TF_VAR_LOCATION")
 
   SKU_NAME = "S0"
 
