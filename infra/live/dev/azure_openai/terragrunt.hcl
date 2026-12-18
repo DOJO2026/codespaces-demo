@@ -2,14 +2,29 @@ include "root" {
   path = find_in_parent_folders("root.hcl")
 }
 
+# Sin este bloque, Terragrunt no sabe que azure_openai depende de
+# resource_group y los corre en paralelo. En una recreacion completa (cuando
+# resource_group todavia no existe) esto provoca una condicion de carrera:
+# azure_openai intenta crear la cuenta de Cognitive Services antes de que el
+# resource group termine de crearse -> "ResourceGroupNotFound".
+dependency "resource_group" {
+  config_path = "../resource_group"
+
+  mock_outputs = {
+    RESOURCE_GROUP_NAME = "mock-resource-group"
+    LOCATION             = "eastus2"
+  }
+  mock_outputs_allowed_terraform_commands = ["init", "validate", "plan", "apply", "destroy"]
+}
+
 terraform {
   source = "../../../modules/azure_openai"
 }
 
 inputs = {
   NAME                = get_env("TF_VAR_OPENAI_ACCOUNT_NAME")
-  RESOURCE_GROUP_NAME = get_env("TF_VAR_RESOURCE_GROUP_NAME")
-  LOCATION            = get_env("TF_VAR_LOCATION")
+  RESOURCE_GROUP_NAME = dependency.resource_group.outputs.RESOURCE_GROUP_NAME
+  LOCATION            = dependency.resource_group.outputs.LOCATION
 
   SKU_NAME = "S0"
 
