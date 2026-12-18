@@ -10,6 +10,7 @@ dependency "resource_group" {
     LOCATION            = "eastus2"
   }
   mock_outputs_allowed_terraform_commands = ["init", "validate", "plan", "apply", "destroy"]
+  mock_outputs_merge_strategy_with_state  = "shallow"
 }
 
 dependency "app_service_plan" {
@@ -20,6 +21,7 @@ dependency "app_service_plan" {
     NAME = "mock-plan"
   }
   mock_outputs_allowed_terraform_commands = ["init", "validate", "plan", "apply", "destroy"]
+  mock_outputs_merge_strategy_with_state  = "shallow"
 }
 
 dependency "azure_openai" {
@@ -34,6 +36,7 @@ dependency "azure_openai" {
     ACCOUNT_ID                = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/mock-rg/providers/Microsoft.CognitiveServices/accounts/mock-openai-account"
   }
   mock_outputs_allowed_terraform_commands = ["init", "validate", "plan", "apply", "destroy"]
+  mock_outputs_merge_strategy_with_state  = "shallow"
 }
 
 dependency "azure_search" {
@@ -44,6 +47,7 @@ dependency "azure_search" {
     PRIMARY_KEY = "mock-search-key"
   }
   mock_outputs_allowed_terraform_commands = ["init", "validate", "plan", "apply", "destroy"]
+  mock_outputs_merge_strategy_with_state  = "shallow"
 }
 
 dependency "sql" {
@@ -54,6 +58,7 @@ dependency "sql" {
     DATABASE_NAME = "mock-db"
   }
   mock_outputs_allowed_terraform_commands = ["init", "validate", "plan", "apply", "destroy"]
+  mock_outputs_merge_strategy_with_state  = "shallow"
 }
 
 dependency "azure_storage" {
@@ -64,6 +69,7 @@ dependency "azure_storage" {
     CONTAINER_NAME    = "mock-container"
   }
   mock_outputs_allowed_terraform_commands = ["init", "validate", "plan", "apply", "destroy"]
+  mock_outputs_merge_strategy_with_state  = "shallow"
 }
 
 terraform {

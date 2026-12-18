@@ -10,6 +10,7 @@ dependency "resource_group" {
     LOCATION             = "eastus2"
   }
   mock_outputs_allowed_terraform_commands = ["init", "validate", "plan", "apply", "destroy"]
+  mock_outputs_merge_strategy_with_state  = "shallow"
 }
 
 dependency "app_service_plan" {
@@ -24,6 +25,7 @@ dependency "app_service_plan" {
     NAME = "mock-app-service-plan"
   }
   mock_outputs_allowed_terraform_commands = ["init", "validate", "plan", "apply", "destroy"]
+  mock_outputs_merge_strategy_with_state  = "shallow"
 }
 
 terraform {
