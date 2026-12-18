@@ -32,7 +32,7 @@ inputs = {
   DEPLOYMENT_NAME = "chat-deployment"
   MODEL_NAME      = "gpt-4.1-mini"
   MODEL_VERSION   = "2025-04-14"
-  MODEL_CAPACITY  = 1
+  MODEL_CAPACITY  = 20
 
   PROJECT_NAME         = "dojo2026-project"
   PROJECT_DISPLAY_NAME = "DOJO 2026 Foundry Project"
@@ -40,7 +40,7 @@ inputs = {
   EMBEDDING_DEPLOYMENT_NAME = "embedding-deployment"
   EMBEDDING_MODEL_NAME      = "text-embedding-ada-002"
   EMBEDDING_MODEL_VERSION   = "2"
-  EMBEDDING_MODEL_CAPACITY  = 1
+  EMBEDDING_MODEL_CAPACITY  = 10
 
   TAGS = {
     Environment = "DEV"
