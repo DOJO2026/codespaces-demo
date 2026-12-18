@@ -6,6 +6,12 @@ resource "azurerm_cognitive_account" "this" {
   kind     = "AIServices"
   sku_name = var.SKU_NAME
 
+  # Requerido por Azure para poder crear Proyectos de Foundry dentro de
+  # esta cuenta (sin esto: "Account must set CustomSubDomainName before
+  # creating projects"). Usamos el mismo nombre de la cuenta porque ya es
+  # unico en Azure.
+  custom_subdomain_name = var.NAME
+
   public_network_access_enabled = true
   project_management_enabled    = true
 
