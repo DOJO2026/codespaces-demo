@@ -32,6 +32,17 @@ resource "azurerm_cognitive_account_project" "this" {
   identity {
     type = "SystemAssigned"
   }
+
+  # Sin esto, Terraform crea el Project en paralelo con los 2 deployments
+  # (ninguno depende del otro explicitamente, solo de la cuenta). Eso hace
+  # que a veces el Project choque con un 409 "Another operation is in
+  # progress on the resource" mientras Azure todavia esta terminando una
+  # operacion de deployment sobre la misma cuenta. Forzar el orden reduce
+  # la ventana de conflicto.
+  depends_on = [
+    azurerm_cognitive_deployment.this,
+    azurerm_cognitive_deployment.embedding,
+  ]
 }
 
 resource "azurerm_cognitive_deployment" "this" {
